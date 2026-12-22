@@ -1,5 +1,6 @@
 MIT License
 
+Copyright (c) 2026 Daria Dzisko
 Copyright (c) 2026 Anna
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -11,6 +12,10 @@ furnished to do so, subject to the following conditions:
 
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
+
+The Pliant typeface bundled in web-designer-portfolio/src/app/fonts/ is NOT
+covered by this license; it is distributed under the SIL Open Font License —
+see web-designer-portfolio/src/app/fonts/OFL.txt.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,

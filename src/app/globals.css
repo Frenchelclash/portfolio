@@ -1,0 +1,376 @@
+@import "tailwindcss";
+
+/* Analog × digital — approved working design system. */
+@font-face{font-family:"Golos Text";src:url("/portfolio-style-local/golos-regular.woff") format("woff");font-weight:400 500;font-style:normal;font-display:swap}
+@font-face{font-family:"Golos Text";src:url("/portfolio-style-local/golos-semibold.woff") format("woff");font-weight:600 800;font-style:normal;font-display:swap}
+@font-face{font-family:Alcotton;src:url("/portfolio-style-local/alcotton.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+:root {
+  --paper:#F1EDE8; --ink:#363432; --cobalt:#183DA3; --ice:#B1C5E6; --lemon:#E9EBAF;
+  --bg:color-mix(in srgb,var(--paper) 34%,white);
+  --bg-elev:var(--paper); --surface:var(--ice);
+  --line:color-mix(in srgb,var(--ink) 20%,transparent);
+  --line-strong:color-mix(in srgb,var(--ink) 36%,transparent);
+  --fg:var(--ink); --fg-dim:color-mix(in srgb,var(--ink) 72%,var(--bg)); --fg-faint:var(--fg-dim);
+  --accent:var(--cobalt); --accent-ink:var(--bg); --violet:var(--cobalt);
+  --font-display:"Golos Text",system-ui,sans-serif;
+  --font-body:"Golos Text",system-ui,sans-serif;
+  --font-mono:"Golos Text",system-ui,sans-serif;
+  --font-hand:Alcotton,"Golos Text",system-ui,sans-serif;
+  --radius-flat:0px; --radius-control:4px;
+  --stroke-thickness:8px; --frame-width:10px;
+  --stroke:url("/portfolio-style-local/crayon-divider-009.png");
+  --frame:url("/portfolio-style-local/crayon-frame-082.png");
+  --hatch:url("/portfolio-style-local/crayon-hatch-158.png");
+  --hatch-lemon:url("/portfolio-style-local/crayon-hatch-lemon-158.png");
+  --grid:url("/portfolio-style-local/crayon-grid-082.png");
+  --diamonds:url("/portfolio-style-local/crayon-diamonds-soft.png");
+  --tape:url("/portfolio-style-local/masking-tape-17.webp");
+  --tape-alt:url("/portfolio-style-local/masking-tape-91.webp");
+  --ease-out:cubic-bezier(0.16,1,0.3,1);
+  --ease-in-out:cubic-bezier(0.83,0,0.17,1);
+}
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elev: var(--bg-elev);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-dim: var(--fg-dim);
+  --color-fg-faint: var(--fg-faint);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-violet: var(--violet);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body), system-ui, sans-serif;
+  overflow-x: hidden;
+  /* Body is one of the 3 text styles */
+  font-size: 1.0625rem;   /* 17px */
+  line-height: 1.65;
+  letter-spacing: 0;
+}
+
+/* Lenis smooth-scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Utilities ------------------------------------------------- */
+.shell {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.hairline {
+  border-top: 1px solid var(--line);
+}
+
+/* Seven roles: display, h1, h2, h3, body, meta, handwriting. */
+@layer components {
+ .eyebrow {font-family:var(--font-body);font-weight:600;font-size:13px;line-height:1.45;letter-spacing:.01em;color:var(--fg-faint)}
+}
+.display{font-family:var(--font-display);font-weight:600;letter-spacing:-.04em;line-height:1.06}
+.t-display{font-size:clamp(54px,8vw,108px);line-height:.99;letter-spacing:-.055em}
+.t-h1{font-size:clamp(36px,5.2vw,68px);line-height:1.06}
+.t-h2{font-size:clamp(30px,3.3vw,44px);line-height:1.13;letter-spacing:-.035em}
+.t-h3{font-size:clamp(21px,2vw,28px);line-height:1.28;letter-spacing:-.018em}
+.t-body{font-size:17px;line-height:1.65;font-weight:400}
+.handwriting{font-family:var(--font-hand);font-weight:400;line-height:1.2;letter-spacing:.025em;color:var(--cobalt)}
+.t-hand{font-size:clamp(25px,3vw,38px)}
+.link-underline{transition:color .2s ease}.link-underline:hover{color:var(--accent)}
+
+
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Animated case visuals — grayscale moving gradients + drifting lines */
+@keyframes cv-spin {
+  to { transform: rotate(1turn); }
+}
+@keyframes cv-drift {
+  from { transform: translate3d(-4%, -3%, 0) rotate(0deg); }
+  to { transform: translate3d(4%, 3%, 0) rotate(4deg); }
+}
+.cv-swirl {
+  position: absolute;
+  inset: -50%;
+  filter: blur(26px);
+  animation: cv-spin var(--spin, 34s) linear infinite;
+  animation-direction: var(--dir, normal);
+  will-change: transform;
+}
+.cv-lines {
+  position: absolute;
+  inset: -15%;
+  animation: cv-drift var(--drift, 22s) ease-in-out infinite alternate;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cv-swirl,
+  .cv-lines {
+    animation: none;
+  }
+}
+
+/* Typewriter caret */
+@keyframes caret-blink {
+  0%, 45% { opacity: 1; }
+  50%, 95% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.tw-caret {
+  display: inline-block;
+  width: 0.055em;
+  height: 0.8em;
+  margin-left: 0.08em;
+  vertical-align: -0.04em;
+  background: currentColor;
+  animation: caret-blink 1.05s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+
+/* Reusable real-scan material treatments. */
+.pencil-rule{
+ border-color:transparent;
+ border-image-source:var(--frame);
+ border-image-slice:22;
+ border-image-width:8;
+ border-image-repeat:round;
+}
+.pencil-frame{
+ border:1px solid transparent;
+ border-image-source:var(--frame);
+ border-image-slice:22;
+ border-image-width:var(--frame-width);
+ border-image-repeat:round;
+ border-radius:var(--radius-flat);
+}
+.pencil-button{
+ position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;
+ min-height:44px;padding:10px 20px;color:var(--ink);background:transparent;
+ border:1px solid transparent;border-image-source:var(--frame);border-image-slice:22;
+ border-image-width:var(--frame-width);border-image-repeat:round;border-radius:var(--radius-control);
+ font-family:var(--font-body);font-size:14px;font-weight:600;line-height:1.25;letter-spacing:0;
+ transition:color .2s ease;
+}
+.pencil-button::before{
+ content:"";position:absolute;inset:2px;z-index:-1;pointer-events:none;border-radius:inherit;
+ background-image:var(--hatch);background-repeat:repeat-x;background-position:center;
+ background-size:160px 100%;opacity:0;transition:opacity .22s ease;
+}
+.pencil-button--primary::before,.pencil-button[aria-current="location"]::before{opacity:.9}
+.pencil-button--lemon::before{background-image:var(--hatch-lemon);opacity:.78}
+.pencil-button:focus-visible::before{opacity:1}
+@media(hover:hover) and (pointer:fine){.pencil-button:hover::before{opacity:1}.pencil-button:hover{color:var(--ink)}}
+.pencil-button:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.pencil-button--small{min-height:34px;padding:7px 13px;font-size:13px}
+.paper-grid{
+ background-color:var(--paper);
+ background-image:var(--grid);
+ background-repeat:repeat;background-size:96px 96px;background-position:left top;
+}
+.diamond-band{
+ height:18px;background-image:var(--diamonds);
+ background-size:24px 36px;background-repeat:repeat-x;background-position:left center;
+ background-color:var(--paper);
+}
+.case-cover{border-radius:var(--radius-flat)}
+.case-paper{border-radius:var(--radius-flat);background-color:var(--bg)}
+.case-paper::after{
+ position:absolute;content:"";inset:0;border:1px solid transparent;pointer-events:none;
+ border-image-source:var(--frame);border-image-slice:22;border-image-width:var(--frame-width);border-image-repeat:round;
+}
+.case-tape{
+ position:absolute;z-index:25;pointer-events:none;
+ width:clamp(85px,15vw,210px);height:clamp(32px,5vw,62px);
+ background:var(--tape) center/contain no-repeat;top:36px;left:12%;
+ transform:rotate(-10deg);
+}
+.case-tape--alt{left:auto;right:10%;background-image:var(--tape-alt);transform:rotate(14deg)}
+.contact-link{color:inherit;text-decoration:none}
+.contact-link:hover{color:var(--lemon)}
+@media(max-width:680px){.pencil-button{min-height:40px;padding:9px 14px}.pencil-button--small{min-height:34px;padding:7px 10px}.case-tape{top:38px}}
+@media(prefers-reduced-motion:reduce){.pencil-button::before{transition:none}}
+
+/* Keep the long handwritten name readable without crowding the project rail. */
+.narrator-heading{font-size:clamp(30px,4.2vw,54px);line-height:1.1;min-height:3.35em}
+.narrator-name{display:block;font-size:clamp(24px,3vw,38px);line-height:1.2;margin-bottom:12px;letter-spacing:0}
+.pencil-button.hidden{display:none}
+@media(min-width:640px){.pencil-button.hidden.sm\:inline-flex{display:inline-flex}}
+@media(max-width:680px){.narrator-heading{min-height:4.1em}.narrator-name{margin-bottom:8px}}
+
+/* Compact cards: the project itself is the visual, not a decorative stock-video background. */
+.case-tape{top:-15px;width:clamp(72px,11vw,155px);height:clamp(28px,4vw,48px);left:16%}
+.case-tape--alt{left:auto;right:12%}
+.narrator-heading{min-height:auto}
+@media(max-width:680px){.case-tape{top:-12px}.narrator-heading{min-height:auto}}
+
+.case-caption{
+ position:absolute;inset:0;padding:clamp(20px,4vw,48px);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+ z-index:1;background:transparent;
+}
+.case-caption h2{overflow-wrap:anywhere;max-width:100%;color:var(--fg)}
+
+.case-rail-card{width:min(72vw,320px)}
+@media(min-width:640px){.case-rail-card{width:min(40vw,540px,max(230px,calc(100dvh - 275px)))}}
+
+/* Directional arrows cut from the same genuine crayon stroke as the frame. */
+.pencil-arrow-wrap{display:inline-flex;align-items:center;justify-content:center}
+.pencil-arrow{display:inline-block;width:36px;height:36px;flex-shrink:0;background:url("/portfolio-style-local/crayon-arrow-082.png") center/contain no-repeat}
+.pencil-arrow--left{transform:scaleX(-1)}
+.pencil-arrow--external{width:20px;height:20px;transform:rotate(-45deg)}
+@media(max-width:680px){.pencil-arrow{width:28px;height:28px}.pencil-arrow--external{width:18px;height:18px}}
+
+
+/* A playable newspaper-style puzzle, independent of the project rail. */
+.portfolio-hero{min-height:100svh;display:flex;align-items:center;padding-block:110px 56px}
+.portfolio-hero-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,400px);gap:clamp(36px,6vw,100px);align-items:center}
+.portfolio-hero-title{font-size:clamp(36px,5.2vw,68px);line-height:1.06;letter-spacing:-.035em}
+.portfolio-hero-name{display:block;font-size:clamp(23px,2.8vw,37px);letter-spacing:0;line-height:1.25;margin-bottom:24px}
+.portfolio-hero-role{display:block;overflow-wrap:normal}
+.portfolio-hero-cta{margin-top:32px;gap:12px}
+.pencil-arrow--down{width:22px;height:22px;transform:rotate(90deg)}
+.sudoku{width:100%;max-width:400px;min-width:0;justify-self:end}
+.sudoku-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:7px}
+.sudoku-instruction{font-size:14px;line-height:1.45;color:var(--fg-dim);margin-bottom:18px}
+.sudoku-board{width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));position:relative;background:color-mix(in srgb,var(--paper) 15%,white)}
+.sudoku-cell{position:relative;display:grid;place-items:center;min-width:0;min-height:0;background:transparent;border:0;border-radius:0;isolation:isolate;line-height:1;transition:background .16s ease}
+.sudoku-cell--given{font-family:var(--font-body);font-size:clamp(19px,2.2vw,27px);font-weight:600;color:var(--ink)}
+.sudoku-cell--entry{font-family:var(--font-hand);font-size:clamp(26px,3vw,38px);font-weight:400;color:var(--cobalt)}
+.sudoku-cell:focus-visible{outline:2px solid var(--cobalt);outline-offset:-3px;z-index:4}
+.sudoku-cell.is-selected::before{content:"";position:absolute;inset:3px;z-index:-1;background:var(--hatch-lemon) center/120px 100% repeat-x}
+.sudoku-cell.is-conflict{color:var(--ink);background:color-mix(in srgb,#D57268 27%,var(--bg));text-decoration:none}
+.sudoku-cell--given.is-selected::before{opacity:.45}
+.sudoku-line{position:absolute;pointer-events:none;z-index:3;opacity:.46}
+.sudoku-line--horizontal{left:0;right:0;top:var(--position);height:2px;transform:translateY(-50%);background:var(--stroke) left center/100% 100% repeat-x}
+.sudoku-line--vertical{top:0;bottom:0;left:var(--position);width:2px;transform:translateX(-50%);background:url("/portfolio-style-local/crayon-divider-009-vertical.png") center top/100% 100% repeat-y}
+.sudoku-line--major{opacity:.95}
+.sudoku-line--horizontal.sudoku-line--major{height:5px}
+.sudoku-line--vertical.sudoku-line--major{width:5px}
+.sudoku-controls{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:16px}
+.sudoku-number{min-width:0;padding:8px 0;font-size:18px;font-weight:600}
+.sudoku-number:disabled,.sudoku-text-button:disabled{opacity:.45;cursor:default}
+.sudoku-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}
+.sudoku-reset{display:flex;gap:12px}
+.sudoku-text-button{color:var(--cobalt);background:transparent;border:none;padding:4px 0;font-size:13px;font-weight:600}
+.sudoku-status{margin:0;color:var(--fg-dim);font-size:12px}
+@media(max-width:850px){
+ .portfolio-hero-layout{grid-template-columns:minmax(0,1fr) minmax(260px,320px);gap:28px}
+ .portfolio-hero-title{font-size:clamp(32px,4.5vw,48px)}
+ .portfolio-hero-name{font-size:clamp(22px,2.8vw,32px)}
+}
+@media(max-width:680px){
+ .portfolio-hero{padding-block:96px 44px;align-items:flex-start}
+ .portfolio-hero-layout{grid-template-columns:1fr;gap:36px}
+ .portfolio-hero-title{font-size:clamp(31px,8.2vw,43px)}
+ .portfolio-hero-name{font-size:clamp(21px,5vw,29px);margin-bottom:12px}
+ .portfolio-hero-cta{margin-top:20px}
+ .sudoku{justify-self:start;max-width:360px}
+ .sudoku-cell--given{font-size:24px}
+ .sudoku-cell--entry{font-size:30px}
+}
+@media(prefers-reduced-motion:reduce){.sudoku-cell{transition:none}}
+
+
+/* Quiet permanent navigation: no custom cursor or heavy boxed buttons. */
+:root{--header-offset:88px}
+.site-header{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--bg);transition:background .2s ease}
+.site-header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px;padding-block:16px}
+.site-header--scrolled::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--stroke) left center/300px 4px repeat-x;opacity:.9;pointer-events:none}
+.site-wordmark{font-size:16px;font-weight:600;white-space:nowrap;color:var(--ink);letter-spacing:0}
+.site-header-nav{display:flex;align-items:center;gap:clamp(16px,3.2vw,44px)}
+.site-nav-link{position:relative;isolation:isolate;white-space:nowrap;font-size:14px;font-weight:600;color:var(--ink);padding:8px 4px;transition:color .2s ease}
+.site-nav-link::before{position:absolute;content:"";inset:2px 0;z-index:-1;background:var(--hatch) center/120px 100% repeat-x;opacity:0;transition:opacity .22s ease;pointer-events:none}
+.site-nav-link[aria-current="location"]{color:var(--cobalt)}
+.site-nav-link[aria-current="location"]::before{opacity:.85}
+.site-nav-link:focus-visible::before{opacity:.9}
+@media(hover:hover) and (pointer:fine){.site-nav-link:hover{color:var(--cobalt)}.site-nav-link:hover::before{opacity:.9}}
+#work,#about,#experience{scroll-margin-top:var(--header-offset)}
+.projects-section{padding-block:clamp(60px,8vw,112px)}
+.portfolio-project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,48px);margin-top:38px}
+.portfolio-project-grid .project-link{display:block;aspect-ratio:1;min-width:0}
+.portfolio-project-grid .case-cover{width:100%;height:100%}
+@media(max-width:1000px){.portfolio-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+ :root{--header-offset:116px}
+ .site-header-inner{flex-direction:column;align-items:flex-start;gap:8px;padding-block:12px}
+ .site-header-nav{gap:clamp(12px,4.8vw,30px);width:100%;justify-content:space-between}
+ .site-nav-link{font-size:13px;padding-block:6px}
+ .portfolio-project-grid{grid-template-columns:1fr;gap:36px}
+ .portfolio-hero{padding-top:130px}
+}
+
+.sudoku-cell.is-conflict::before{content:"";position:absolute;inset:2px;z-index:-1;background:url("/portfolio-style-local/crayon-hatch-error-158.png") center/120px 100% repeat-x;opacity:.75}
+.sudoku-cell--given.is-conflict::before{opacity:.75}
+.sudoku-actions{justify-content:flex-end}
+.sudoku-reset{gap:10px}
+.sudoku-icon-button{width:44px;height:44px;min-height:44px;padding:8px}
+.sudoku-icon-button:disabled{opacity:.45;cursor:default}
+.sudoku-icon{width:26px;height:26px;display:block;background-position:center;background-repeat:no-repeat;background-size:contain}
+.sudoku-icon--erase{background-image:url("/portfolio-style-local/crayon-eraser-082-v2.png")}
+.sudoku-icon--reset{background-image:url("/portfolio-style-local/crayon-reset-082-v2.png")}
+
+.sudoku-icon-button{width:48px;height:48px;min-height:48px;padding:7px}
+.sudoku-icon-button:disabled{opacity:.68}
+.sudoku-icon{width:34px;height:34px}
+.sudoku-tool{position:relative;display:inline-flex}
+.sudoku-tooltip{
+ position:absolute;z-index:15;bottom:calc(100% + 12px);right:0;white-space:nowrap;
+ padding:9px 13px;background:var(--bg);color:var(--ink);font-size:13px;font-weight:600;
+ border:1px solid transparent;border-image-source:var(--frame);border-image-slice:22;border-image-width:7px;border-image-repeat:round;
+ opacity:0;visibility:hidden;transform:translateY(3px);transition:opacity .16s ease,transform .16s ease,visibility .16s ease;pointer-events:none;
+}
+.sudoku-tool:hover .sudoku-tooltip,.sudoku-tool:focus-within .sudoku-tooltip{opacity:1;visibility:visible;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){.sudoku-tooltip{transition:none}}
+
+/* Conventional icon silhouettes; the surrounding button still uses the real scanned stroke. */
+.sudoku-icon{width:28px;height:28px;color:var(--cobalt);display:block;flex-shrink:0}
+.sudoku-tooltip{bottom:auto;top:calc(100% + 10px);transform:translateY(-3px)}
+.sudoku-tool:hover .sudoku-tooltip,.sudoku-tool:focus-within .sudoku-tooltip{transform:translateY(0)}
+
+.sudoku-icon{width:26px;height:26px;color:var(--cobalt);overflow:visible}
