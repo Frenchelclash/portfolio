@@ -1,0 +1,414 @@
+@font-face {
+  font-family: 'Setka Display';
+  src: url('/setka/registration/fonts/epilepsy-sans-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Setka Display';
+  src: url('/setka/registration/fonts/setka-display-ef.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0424;
+}
+
+@font-face {
+  font-family: 'Setka Mono';
+  src: url('/setka/registration/fonts/ibm-plex-mono-400-cyrillic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Setka Mono';
+  src: url('/setka/registration/fonts/ibm-plex-mono-400-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Setka Mono';
+  src: url('/setka/registration/fonts/ibm-plex-mono-700-cyrillic.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Setka Mono';
+  src: url('/setka/registration/fonts/ibm-plex-mono-700-latin.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+.screens {
+  --festival-green: #90cc82;
+  --festival-pink: #ff9ae6;
+  --festival-error: #f6522c;
+  --festival-ink: #141414;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.site, .admin {
+  container-type: inline-size;
+  padding: clamp(18px, 2.4vw, 32px);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+  margin-bottom: 20px;
+}
+
+.site {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: white;
+  background: var(--festival-green);
+  font-family: "Setka Mono", monospace;
+}
+
+.site .heading { text-align: right; }
+
+.logo {
+  flex: none;
+  width: 108px;
+  aspect-ratio: 138 / 34;
+  background: currentColor;
+  mask: url("/setka/first/logo.svg") center / contain no-repeat;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  gap: 20px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.field {
+  width: 100%;
+  min-width: 0;
+  min-height: 54px;
+  padding: 9px 12px;
+  background: white;
+  color: var(--festival-ink);
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  pointer-events: none;
+  outline: 2px solid transparent;
+  transition: outline-color .28s ease-in-out;
+}
+
+.field::placeholder { color: var(--fg-dim); opacity: 1; }
+textarea.field {
+  resize: none;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 17px;
+}
+
+.field[data-active="true"] { outline-color: var(--festival-pink); }
+
+.consents {
+  display: grid;
+  gap: 9px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.consent { display: flex; gap: 10px; }
+.consent span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: white;
+  outline: 2px solid transparent;
+  transition: outline-color .28s ease-in-out;
+}
+.consent svg {
+  width: 11px;
+  opacity: 0;
+  transform: scale(.55);
+  transition: transform .32s var(--ease-out), opacity .18s ease;
+}
+.consent [data-checked="true"] svg { opacity: 1; transform: none; }
+.field[aria-invalid="true"], .consent[data-invalid="true"] span {
+  outline-color: var(--festival-error);
+}
+
+.buttonWrap { position: relative; }
+.cursor {
+  position: absolute;
+  top: 55%;
+  width: 22px;
+  transform-origin: top left;
+  pointer-events: none;
+}
+
+.submit {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 44px;
+  color: var(--festival-ink);
+  background: var(--festival-pink);
+  text-transform: uppercase;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, calc(100% - 16px) 8px, calc(100% - 8px) 8px, calc(100% - 8px) 16px, 100% 16px, 100% 100%, 16px 100%, 16px calc(100% - 8px), 8px calc(100% - 8px), 8px calc(100% - 16px), 0 calc(100% - 16px));
+}
+
+.submit svg { position: absolute; }
+.submit span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: white;
+  color: var(--festival-pink);
+}
+
+.form, .message {
+  transition: opacity .4s var(--ease-out) .25s, transform .55s var(--ease-out) .25s;
+}
+
+.form[aria-hidden="true"], .message[aria-hidden="true"] {
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .25s ease-in, transform .3s ease-in;
+}
+
+.message {
+  position: absolute;
+  inset: 56px 22px 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 18px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.message p:first-child {
+  font: 700 clamp(26px, 6.4cqw, 36px)/1.15 "Setka Display", monospace;
+}
+
+.message p { max-width: 420px; }
+.message .subtitle { font-size: clamp(18px, 4cqw, 22px); font-weight: 700; line-height: 1.3; }
+.message .submit { width: min(100%, 320px); }
+.socials { display: flex; gap: 20px; }
+.socials span { width: 40px; height: 40px; background-size: contain; }
+
+.admin {
+  background: color-mix(in srgb, var(--ink) 6%, white);
+}
+
+.admin .heading { flex-wrap: wrap; justify-content: flex-start; }
+.admin .heading span { white-space: nowrap; }
+.admin .heading span:first-of-type { color: var(--fg-dim); }
+.download {
+  margin-left: auto;
+  padding: 8px 12px;
+  background: var(--festival-green);
+  color: white;
+  font-weight: 600;
+}
+.admin table {
+  width: 100%;
+  background: white;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin th, .admin td {
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.admin th { background: var(--festival-green); color: white; font-weight: 600; }
+.mobileCity { display: none; }
+.admin tr[data-updated="true"], .admin tr[data-new="true"] {
+  background: color-mix(in srgb, var(--festival-green) 20%, white);
+}
+.admin tr[data-new="true"] {
+  animation: insertRow .55s var(--ease-out) both;
+}
+.admin tr[data-new="true"] ~ tr {
+  animation: shiftRows .5s var(--ease-out) both;
+}
+
+@keyframes shiftRows {
+  from { transform: translateY(-100%); }
+}
+
+@keyframes insertRow {
+  from { opacity: 0; clip-path: inset(0 0 100%); }
+  to { opacity: 1; clip-path: inset(0); }
+}
+
+.screens[data-instant="true"] *,
+.screens[data-instant="true"] .admin tr {
+  transition: none;
+  animation-duration: 0s;
+}
+
+@media (min-width: 960px) {
+  /* Keep the playhead stationary as a seventh guest appears. */
+  .admin { min-height: calc(419px + 2 * clamp(18px, 2.4vw, 32px)); }
+}
+
+@media (max-width: 959px) {
+  .screens { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+}
+
+@container (max-width: 500px) {
+  .admin h4 { font-size: 21px; }
+  .download { padding: 6px 8px; }
+  .field:nth-last-child(-n+2) { grid-column: 1 / -1; }
+  textarea.field { height: 54px; }
+  .admin th, .admin td { padding: 10px 6px; font-size: 13px; }
+}
+
+@container (max-width: 440px) {
+  .heading { margin-bottom: 12px; font-size: 12px; }
+  .form { gap: 14px; }
+  .fields { gap: 8px; }
+  .field { padding: 6px 8px; min-height: 48px; }
+  .field, .submit, .consents { font-size: 12px; }
+  .admin .heading { gap: 8px; }
+  .admin h4 { width: 100%; }
+}
+
+@container (max-width: 385px) {
+  .admin table:not(.attendance) tr > :last-child { display: none; }
+  .mobileCity { display: block; font-size: 11px; line-height: 16px; }
+  .admin th, .admin td { white-space: normal; padding: 7px 4px; }
+  .admin td:nth-child(2) { white-space: nowrap; text-align: right; }
+  .admin th:nth-child(2) { text-align: right; }
+  textarea.field { height: 65px; }
+}
+
+@container (max-width: 310px) {
+  .field:nth-child(n+3) { grid-column: 1 / -1; }
+  .admin th, .admin td { padding: 6px 2px; font-size: 12px; }
+  .message { font-size: 12px; }
+  .logo { width: 80px; }
+}
+
+/* Keep all three check-in steps in the same space so seeking never moves the controls. */
+.steps {
+  display: grid;
+  flex: 1;
+  align-items: center;
+}
+.steps .form {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.steps .form:last-child {
+  text-align: center;
+  text-wrap: balance;
+}
+.steps .form:first-child p { max-width: 42ch; }
+.steps .subtitle { font-weight: 700; font-size: 18px; line-height: 1.3; }
+.steps .confirmed { font: 700 clamp(26px, 6.4cqw, 36px)/1.15 "Setka Display", monospace; }
+.steps .field:last-child { grid-column: 1 / -1; }
+.steps .submit { min-height: 44px; height: auto; padding: 8px 18px; }
+.steps .submit span { padding-inline: 18px; }
+
+.totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  margin-bottom: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.totals span { white-space: nowrap; }
+.admin .attendance :is(th, td) {
+  padding: 6px 12px;
+  text-align: left;
+  white-space: normal;
+}
+.admin .attendance :is(th, td):last-child {
+  text-align: right;
+  font-weight: 600;
+}
+.attendance td span {
+  display: block;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--fg-dim);
+  white-space: nowrap;
+}
+
+@media (min-width: 960px) {
+  /* Reserve the incoming 2-line row, even when the heading wraps. */
+  .admin:has(.attendance):not(:has([data-new="true"]))::after {
+    content: "";
+    display: block;
+    height: 49px;
+  }
+}
+@container (max-width: 500px) {
+  .steps .field:nth-last-child(2) { grid-column: auto; }
+  .admin .attendance :is(th, td) { padding: 6px 4px; }
+  .totals { font-size: 13px; gap: 2px 12px; }
+}
+@container (max-width: 440px) {
+  .steps .subtitle { font-size: 16px; }
+  .attendance td span { font-size: 11px; }
+  .totals { font-size: 12px; }
+}
+
+@media (max-width: 959px) {
+  /* Show the two relevant rows alongside the running totals on small screens. */
+  .site:has(.steps), .admin:has(.attendance) { padding: 14px; }
+  .site:has(.steps) .heading, .admin:has(.attendance) .heading {
+    min-height: 26px;
+    margin-bottom: 8px;
+  }
+  .admin:has(.attendance) h4 { width: auto; font-size: 18px; }
+  .admin:has(.attendance) .download, .attendance tbody tr:nth-child(n+3) { display: none; }
+  .admin .attendance :is(th, td) { padding-block: 4px; line-height: 16px; }
+  .totals { margin-bottom: 6px; }
+  .steps .form { gap: 10px; font-size: 12px; line-height: 17px; }
+  .steps .fields { gap: 6px; }
+  .steps .field { font-size: 12px; min-height: 38px; padding: 6px; }
+  .steps .field:nth-child(3) { grid-column: 1 / -1; }
+  .steps .field:nth-child(n+4) { grid-column: auto; }
+  .steps .consents { gap: 5px; font-size: 12px; line-height: 16px; }
+  .steps .consent { gap: 6px; }
+  .steps .submit { min-height: 38px; }
+}
+
+@container (max-width: 274px) {
+  .steps .field:nth-child(n+4) { grid-column: 1 / -1; }
+}

@@ -1,0 +1,12 @@
+.seek {
+  min-width: 0;
+  flex: 1;
+  height: 32px;
+  cursor: pointer;
+  accent-color: var(--fg);
+}
+
+.seek:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}

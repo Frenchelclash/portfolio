@@ -1,0 +1,206 @@
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 28px 20px;
+  margin-top: 40px;
+}
+
+.gallery figure {
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gallery figure:nth-child(2),
+.gallery figure:nth-child(n + 4) {
+  grid-column: span 6;
+}
+
+.gallery figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: clamp(220px, 19vw, 260px);
+  padding: 24px;
+  background: var(--bg-elev);
+  color: #141414;
+  font-family: "Setka Mono", monospace;
+}
+
+.stage button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.logo {
+  width: min(100%, 236px);
+}
+
+.logo rect {
+  transition: transform 260ms var(--ease-out), opacity 120ms linear;
+}
+
+.pixelButton {
+  width: 100%;
+  text-transform: uppercase;
+  transition: transform .24s var(--ease-out);
+}
+
+.pixelButton:active { transform: translateY(2px) scale(.975); }
+
+.pixelButton mask path {
+  transition-property: opacity;
+  transition-duration: 0s;
+}
+
+.star {
+  width: min(62%, 136px);
+  aspect-ratio: 1;
+  background: url("/setka/first/star.svg") center / contain no-repeat;
+}
+
+.question {
+  --expand: 500ms cubic-bezier(.4, 0, .2, 1);
+  width: min(100%, 480px);
+  border-block: 2px solid;
+}
+
+.question button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding-block: 16px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.question svg {
+  flex: none;
+  transition: transform var(--expand);
+}
+
+.question [aria-expanded="true"] svg { transform: rotate(45deg); }
+
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--expand) 120ms;
+}
+
+.panel > div { overflow: hidden; }
+
+.panel p {
+  padding: 0 24px 20px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 160ms var(--ease-out), transform var(--expand);
+}
+
+.panel[aria-hidden="false"] {
+  grid-template-rows: 1fr;
+  transition-delay: 0s;
+}
+
+.panel[aria-hidden="false"] p {
+  opacity: 1;
+  transform: none;
+  transition: opacity 360ms var(--ease-out) 180ms, transform 500ms var(--ease-out) 120ms;
+}
+
+.gallery figure:nth-child(n + 4) .stage { flex: 1; }
+.stage:has(.question) {
+  justify-content: flex-start;
+  padding-top: clamp(68px, 6vw, 88px);
+}
+.gallery figure:last-child .stage { padding: 0; }
+
+@media (min-width: 961px) {
+  .gallery figure:nth-child(n + 4) .stage { min-height: clamp(240px, 22vw, 300px); }
+}
+
+.results {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.results::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin-top: calc(195 / 781 * 100%);
+  background: #737373;
+}
+
+.square {
+  position: absolute;
+  --lift: cubic-bezier(.22, 1.42, .36, 1);
+}
+
+.square span {
+  display: block;
+  height: 100%;
+  pointer-events: none;
+  transition: transform 350ms var(--lift);
+}
+
+.square[data-active="true"] span { transform: translateY(-12px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .results[data-visible="false"]:not(:focus-within) { opacity: 0; }
+  .results[data-visible="true"]::before { animation: fade 550ms ease-out backwards; }
+  .results[data-visible="true"] .square {
+    animation-name: appear;
+    animation-duration: 500ms;
+    animation-timing-function: var(--lift);
+    animation-fill-mode: backwards;
+  }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(24px) scale(.94); }
+}
+
+.tap { display: none; }
+@media (hover: none) {
+  .hover { display: none; }
+  .tap { display: inline; }
+}
+
+@media (max-width: 960px) {
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gallery figure:nth-child(n) { grid-column: span 1; }
+  .gallery figure:last-child { grid-column: 1 / -1; }
+  .gallery figure:last-child .stage { min-height: min(42vw, 360px); }
+  .stage { padding: 20px; }
+}
+
+@media (max-width: 680px) {
+  .gallery { grid-template-columns: 1fr; margin-top: 28px; }
+  .stage, .gallery figure:last-child .stage { min-height: max(200px, 42vw); }
+  .star { width: 112px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage *, .stage *::before { transition: none !important; }
+  .square[data-active="true"] span { transform: none; outline: 2px solid var(--ink); outline-offset: -2px; }
+}
