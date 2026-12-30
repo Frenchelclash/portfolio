@@ -1,0 +1,157 @@
+.stage {
+  position: relative;
+  container-type: inline-size;
+}
+
+.camp {
+  background: url("/peter-the-great/finding/finding-bg.webp") center / cover;
+}
+
+.item,
+.cover {
+  position: absolute;
+  background: center / 100% 100% no-repeat;
+}
+
+.item {
+  cursor: pointer;
+  scroll-margin-top: 165px;
+}
+
+.item:disabled {
+  opacity: 0;
+  transform: scale(.85);
+  pointer-events: none;
+}
+
+/* Expand the hit area independently of the painted bounds. */
+.item::before {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  width: max(100%, 42px);
+  height: max(100%, 42px);
+}
+
+.item:focus-visible {
+  outline: none;
+}
+
+/* Keep just the focus ring above the foreground artwork. */
+.item:focus-visible::after,
+.item[data-hint]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 2px solid white;
+  box-shadow: 0 0 0 2px rgb(0 0 0 / 60%);
+}
+
+@media (hover: hover) {
+  .item:hover {
+    filter: brightness(1.4);
+  }
+}
+
+.cover,
+.tray,
+.reply {
+  pointer-events: none;
+}
+
+/* The tray and overlays use the same 1920 × 1080 coordinates as FindingStage. */
+.tray {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 2.78%;
+  width: 73.54%;
+  height: 17.5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  background: url("/peter-the-great/finding/items-tray.webp") center / 100% 100% no-repeat;
+}
+
+.tray li {
+  background: center / contain no-repeat;
+}
+
+.tray li[data-found="false"] {
+  filter: brightness(0);
+  opacity: .75;
+}
+
+.reply {
+  position: absolute;
+  left: 1%;
+  top: 2%;
+  display: flex;
+  align-items: flex-end;
+}
+
+.avatar {
+  width: 10.68cqw;
+  aspect-ratio: 205 / 225;
+  background: url("/peter-the-great/finding/peter-portrait.webp") center / contain no-repeat;
+}
+
+.bubble {
+  display: grid;
+  align-items: center;
+  width: 33cqw;
+  min-height: 8.5cqw;
+  padding: 1cqw 1.2cqw 1cqw 3.4cqw;
+  background: url("/peter-the-great/finding/buble.webp") center / 100% 100% no-repeat;
+  color: white;
+  font-size: max(14px, 1.45cqw);
+  line-height: 1.25;
+}
+
+@media (width < 48rem) {
+  .tray {
+    position: static;
+    transform: none;
+    width: 100%;
+    margin-top: 2cqw;
+    height: 14cqw;
+  }
+
+  .tray li {
+    transform: scale(1.2);
+  }
+
+  .reply {
+    position: static;
+    align-items: center;
+    justify-content: center;
+    height: 7rem;
+  }
+
+  .avatar {
+    width: min(20cqw, 84px);
+  }
+
+  .bubble {
+    width: min(80cqw, 340px);
+    min-height: 74px;
+    padding: 10px 12px 10px 8%;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .item:disabled {
+    transition: opacity .2s ease-in, transform .2s ease-in;
+  }
+
+  .bubble {
+    animation: appear .32s var(--ease-out);
+  }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: scale(.94); }
+}

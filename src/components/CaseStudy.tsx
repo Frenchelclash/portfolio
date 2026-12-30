@@ -1,8 +1,13 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { type ReactNode, useRef } from "react";
+import { useInView } from "motion/react";
 import Link from "next/link";
-import { caseInfoLabels, caseSectionTitles, setkaAnimations, type CaseDetail, type Project } from "@/lib/content";
+import {
+  caseInfoLabels, caseSectionTitles, peterDragAndDrop, peterSeats, peterDiary, peterRoute, peterFinding,
+  peterEnding, peterCertificate,
+  setkaAnimations, type CaseDetail, type Project,
+} from "@/lib/content";
 import Nav from "./Nav";
 import CaseFrame from "./CaseFrame";
 import dynamic from "next/dynamic";
@@ -13,6 +18,87 @@ const SetkaPreview = dynamic(() => import("./SetkaPreview"));
 const AnimationGallery = dynamic(() => import("./setka/AnimationGallery"));
 const RegistrationDemo = dynamic(() => import("./setka/RegistrationDemo"));
 const CheckinDemo = dynamic(() => import("./setka/CheckinDemo"));
+const peterDemos = {
+  route: {
+    copy: peterRoute,
+    ratio: "aspect-square sm:aspect-[4/3] lg:aspect-video",
+    Scene: dynamic(() => import("./peter-the-great/RouteDemo"), {
+      loading: () => <DemoPlaceholder demo="route" />,
+    }),
+  },
+  seats: {
+    copy: peterSeats,
+    ratio: "aspect-[4/3] lg:aspect-video",
+    Scene: dynamic(() => import("./peter-the-great/SeatsDemo"), {
+      loading: () => <DemoPlaceholder demo="seats" />,
+    }),
+  },
+  diary: {
+    copy: peterDiary,
+    ratio: "aspect-[4/3] md:aspect-video",
+    Scene: dynamic(() => import("./peter-the-great/DiaryDemo"), {
+      loading: () => <DemoPlaceholder demo="diary" />,
+    }),
+  },
+  finding: {
+    copy: peterFinding,
+    ratio: "aspect-video",
+    Scene: dynamic(() => import("./peter-the-great/FindingDemo"), {
+      loading: () => <DemoPlaceholder demo="finding" />,
+    }),
+  },
+  certificate: {
+    copy: peterCertificate,
+    ratio: "aspect-[6/5] md:aspect-video",
+    Scene: dynamic(() => import("./peter-the-great/CertificateDemo"), {
+      loading: () => <DemoPlaceholder demo="certificate" />,
+    }),
+  },
+};
+
+type PeterDemo = keyof typeof peterDemos;
+
+function DemoPlaceholder({ demo }: { demo: PeterDemo }) {
+  const { copy, ratio } = peterDemos[demo];
+  if ("scene" in copy) {
+    return (
+      <div className="pt-9 pb-[46px] sm:pt-12" aria-hidden="true">
+        <div className="display t-h3 mb-6">{copy.scene}</div>
+        <div className={`paper-grid ${ratio}`} />
+        <div className="pt-[16%] pb-28 md:hidden" />
+      </div>
+    );
+  }
+  return (
+    <div className="pt-9 sm:pt-12" aria-hidden="true">
+      <div className="display t-h3 mb-6">{copy.title}</div>
+      <div className={`paper-grid ${ratio}`} />
+      <div className="invisible pt-[62px] max-sm:min-h-[calc(62px+2lh)]">
+        <p className="max-sm:min-h-[2lh]">{copy.captions.start}</p>
+        {"note" in copy && (
+          <>
+            <p className="eyebrow mt-2">{copy.note}</p>
+            <div className="mt-4 grid grid-cols-3 gap-x-3 gap-y-4 md:grid-cols-6">
+              {copy.routes.map(name => <div key={name} className="eyebrow pt-[88px] md:pt-[104px]">{name}</div>)}
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function PeterPreview({ demo }: { demo: PeterDemo }) {
+  const container = useRef<HTMLDivElement>(null);
+  const near = useInView(container, { once: true, margin: "480px 0px" });
+  const { Scene } = peterDemos[demo];
+  // Leave room for the sticky navigation and player controls on short displays.
+  return (
+    <div ref={container} className="mx-auto lg:max-w-[max(840px,calc((100svh-260px)*16/9))]">
+      {near ? <Scene /> : <DemoPlaceholder demo={demo} />}
+    </div>
+  );
+}
 
 function initials(name: string) {
   return name
@@ -196,10 +282,16 @@ export default function CaseStudy({
   next: NavLink;
 }) {
   const isSetka = project.slug === "setka";
+  const isPeter = project.slug === "peter-the-great";
   const processTitle = detail.process.title ?? caseSectionTitles.process;
   const sections = [
     { id: "overview", label: caseSectionTitles.overview },
-    ...(isSetka ? [{ id: "animations", label: setkaAnimations.title }] : []),
+    ...(isSetka || isPeter ? [{ id: "animations", label: caseSectionTitles.animations }] : []),
+    ...(isPeter ? [
+      { id: "drag-and-drop", label: peterDragAndDrop.title },
+      { id: "finding", label: peterFinding.title },
+      { id: "ending", label: peterEnding.title },
+    ] : []),
     { id: "process", label: processTitle },
     { id: "results", label: caseSectionTitles.results },
     ...(detail.anatomy ? [{ id: "anatomy", label: caseSectionTitles.anatomy }] : []),
@@ -216,7 +308,7 @@ export default function CaseStudy({
           <DefaultHero project={project} detail={detail} />
         )}
 
-        <CaseSectionNav sections={sections} liveUrl={detail.liveUrl} isSetka={isSetka} />
+        <CaseSectionNav sections={sections} liveUrl={detail.liveUrl} compact={isSetka || isPeter} />
 
         {/* Overview */}
         <Section id="overview" title={caseSectionTitles.overview} divider={!isSetka}>
@@ -224,7 +316,35 @@ export default function CaseStudy({
           {isSetka && <SetkaPreview />}
         </Section>
 
-        {!isSetka && (
+        {(isSetka || isPeter) && (
+          <Section id="animations" title={caseSectionTitles.animations}
+            below={isSetka ? <AnimationGallery /> : <PeterPreview demo="route" />}>
+            <p className="max-w-2xl text-fg-dim">{isSetka ? setkaAnimations.intro : peterRoute.intro}</p>
+          </Section>
+        )}
+
+        {isPeter && (
+          <Section id="drag-and-drop" title={peterDragAndDrop.title}
+            below={<><PeterPreview demo="seats" /><PeterPreview demo="diary" /></>}>
+            <p className="max-w-2xl text-fg-dim">{peterDragAndDrop.intro}</p>
+          </Section>
+        )}
+
+        {isPeter && (
+          <Section id="finding" title={peterFinding.title} below={<PeterPreview demo="finding" />}>
+            <p className="max-w-2xl text-fg-dim">{peterFinding.intro}</p>
+          </Section>
+        )}
+
+        {isPeter && (
+          <Section id="ending" title={peterEnding.title} below={<PeterPreview demo="certificate" />}>
+            <div className="max-w-2xl space-y-4 text-fg-dim">
+              {peterEnding.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+            </div>
+          </Section>
+        )}
+
+        {!isSetka && !isPeter && (
           <>
             <Reveal>
               <div className="px-[clamp(1.25rem,4vw,3.5rem)] pb-4">
@@ -238,12 +358,6 @@ export default function CaseStudy({
               </div>
             </Reveal>
           </>
-        )}
-
-        {isSetka && (
-          <Section id="animations" title={setkaAnimations.title} below={<AnimationGallery />}>
-            <p className="max-w-2xl text-fg-dim">{setkaAnimations.intro}</p>
-          </Section>
         )}
 
         {/* Process */}

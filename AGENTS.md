@@ -7,3 +7,5 @@ This version has breaking changes — APIs, conventions, and file structure may 
 # Template rules
 
 Before changing anything in this template, read `AI_CHECKLIST.md` (workflow + hard rules) and `DESIGN.md` (visual rules). All user-facing content lives in `src/lib/content.ts` — edit data there, not component JSX.
+
+When adding a portfolio case or working on its demos, follow [the Setka demo guide](README.md#case-demos). Include a project-specific demo by default for each new case.

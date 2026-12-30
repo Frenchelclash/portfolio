@@ -4,23 +4,23 @@ import { useEffect, useRef, useState } from "react";
 
 type CaseSectionNavProps = {
   liveUrl: string;
-  isSetka: boolean;
+  compact: boolean;
   sections: { id: string; label: string }[];
 };
 
-export default function CaseSectionNav({ liveUrl, isSetka, sections }: CaseSectionNavProps) {
+export default function CaseSectionNav({ liveUrl, compact, sections }: CaseSectionNavProps) {
   const [active, setActive] = useState(sections[0].id);
   const navigation = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const nav = navigation.current;
     const link = nav?.querySelector<HTMLElement>('[aria-current="location"]');
-    if (!isSetka || !nav || !link || nav.scrollWidth <= nav.clientWidth) return;
+    if (!compact || !nav || !link || nav.scrollWidth <= nav.clientWidth) return;
     const left = link.offsetLeft - nav.scrollLeft;
     if (left < 0 || left + link.offsetWidth > nav.clientWidth) {
       nav.scrollLeft = link.offsetLeft;
     }
-  }, [active, isSetka]);
+  }, [active, compact]);
 
   useEffect(() => {
     const line = () => window.innerHeight * 0.35;
@@ -51,7 +51,7 @@ export default function CaseSectionNav({ liveUrl, isSetka, sections }: CaseSecti
     <div className="sticky top-16 z-30 pencil-rule border-y border-line bg-bg/90 backdrop-blur-md">
       <div className="shell flex items-center justify-between gap-3 py-3.5 sm:gap-6">
         <nav ref={navigation} className="relative flex items-center gap-x-3 overflow-x-auto overflow-y-hidden py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <span className={`eyebrow shrink-0 text-fg-faint ${isSetka ? "hidden sm:block" : ""}`}>Содержание</span>
+          <span className={`eyebrow shrink-0 text-fg-faint ${compact ? "hidden sm:block" : ""}`}>Содержание</span>
           {sections.map((s) => (
             <a
               key={s.id}

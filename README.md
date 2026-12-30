@@ -5,6 +5,8 @@ A light, black-and-white, interactive portfolio for web & interaction designers.
 **Pick your language / Выберите язык:**
 👉 [🇬🇧 English](#-english)  ·  [🇷🇺 Русский](#-русский)
 
+[Демо для новых кейсов по примеру «Сетки»](#case-demos)
+
 ---
 
 # 🇬🇧 English
@@ -64,38 +66,11 @@ Same idea for your projects, your "about" text, and your social links — they'r
 
 > ⚠️ Don't delete the `"` quotes, the `,` commas, or the `{ }` brackets. Only change the words **between** the quotes.
 
-## 4. Add YOUR videos 🎬 (the important part)
+## 4. Build a case demo
 
-This template shows your work as **videos** (like little screen recordings of your websites). The videos live in this folder:
+Each new case should show the product in action. Open `/work/setka` locally for examples of a guided preview, interactive details and a synchronized walkthrough. Choose the format that best shows what the user does and what changes. Follow the [implementation and testing guide](#case-demos) below.
 
-```
-public/
-```
-
-Each project points to a video file in `content.ts`. Look for the `video:` line inside a project:
-
-```ts
-{
-  slug: "halcyon-studio",
-  client: "Halcyon Studio",
-  ...
-  video: "/9150545-hd_1920_1080_24fps.mp4",   ← this line
-}
-```
-
-### The easy way (recommended)
-
-1. Record or export **your** website as a short `.mp4` video.
-2. Put your video file into the `public/` folder.
-3. In `content.ts`, change the `video:` line to your file name, starting with a `/`. Example:
-
-   ```ts
-   video: "/my-project.mp4",
-   ```
-
-4. Save. Your video now plays in that project card. 🎉
-
-> 🎥 **Video tips:** wide (landscape) `.mp4`, short and looping (5–15 seconds is perfect), no sound needed. Keep files light (under ~15 MB each) so the site stays fast. You can delete the old example videos from `public/` once you've replaced them.
+Keep copy in `src/lib/content.ts`, demo code in `src/components/<slug>/` and optimized assets in `public/<slug>/`. Load the demo only for its case and pause it offscreen. The optional `video` field alone does not display a demo.
 
 ## 5. The big background video 🌊
 
@@ -132,7 +107,7 @@ This template has a specific style (light, black & white, calm). Before you chan
 | I want to change… | Open this |
 | --- | --- |
 | My name, text, projects, links | `src/lib/content.ts` |
-| Project videos | `public/` + the `video:` line in `content.ts` |
+| Case demos | [Setka demo guide](#case-demos) |
 | Big background video | `src/app/page.tsx` |
 | Colors & sizes (advanced) | `src/app/globals.css` + read `DESIGN.md` |
 | Fonts (already set up) | `src/app/fonts/` + `src/app/layout.tsx` |
@@ -196,38 +171,54 @@ location: "Lisbon, PT",
 
 > ⚠️ Не удаляй кавычки `"`, запятые `,` и скобки `{ }`. Меняй только слова **между** кавычками.
 
-## 4. Добавляем СВОИ видео 🎬 (самое важное)
+<a id="case-demos"></a>
 
-Этот шаблон показывает твои работы как **видео** (маленькие записи экрана твоих сайтов). Видео лежат в этой папке:
+## 4. Демо для новых кейсов по примеру «Сетки»
 
-```
-public/
-```
+**В каждый новый кейс по умолчанию добавляй демо.** Открой [«Сетку» локально](http://localhost:3000/work/setka) и выбери, что лучше показать в новом проекте. Начни с одного сценария, в котором видно действие пользователя и его результат. Добавляй другие демо, если они раскрывают отдельные решения.
 
-Каждый проект указывает на файл видео в `content.ts`. Найди строку `video:` внутри проекта:
+> Для нового чата достаточно написать «Добавь кейс про [проект]. Исходники и записи лежат в [путь]». Правила для демо уже подключены через [AGENTS.md](AGENTS.md).
 
-```ts
-{
-  slug: "halcyon-studio",
-  client: "Halcyon Studio",
-  ...
-  video: "/9150545-hd_1920_1080_24fps.mp4",   ← вот эта строка
-}
-```
+### Как выбрать формат
 
-### Лёгкий способ (советуем)
+| Что важно показать | Где разместить | Как сделано в «Сетке» |
+| --- | --- | --- |
+| Как выглядит и меняется сайт | «О проекте» (`overview`) | [SetkaPreview](src/components/SetkaPreview.tsx) показывает одну версию за раз. [Scene](src/components/setka/Scene.tsx) и [Track](src/components/setka/Track.tsx) воспроизводят прокрутку, движение курсора и переходы в SVG. |
+| Как деталь реагирует на действие | «Анимации» (`animations`) | В [AnimationGallery](src/components/setka/AnimationGallery.tsx) можно самому нажать на край кнопки и увидеть, как волна идёт от точки касания. У каждого примера есть подсказка. |
+| Как действие на одном экране меняет другой | «Процесс» (`process`) | [RegistrationDemo](src/components/setka/RegistrationDemo.tsx) связывает форму и таблицу заявок. В [CheckinDemo](src/components/setka/CheckinDemo.tsx) главы позволяют перейти к гостю с регистрацией или без неё. |
 
-1. Запиши или экспортируй **свой** сайт как короткое видео `.mp4`.
-2. Положи файл видео в папку `public/`.
-3. В `content.ts` поменяй строку `video:` на имя своего файла, начиная с `/`. Например:
+### Как собрать сцену
 
-   ```ts
-   video: "/my-project.mp4",
-   ```
+1. Изучи доступные исходники, макеты или запись. Сверь с ними ключевые кадры, размеры, порядок действий и паузы. Если версий несколько, отметь источник каждой в комментарии. Если материалов не хватает, перечисли, что нужно, и оставь подписанную заглушку.
+2. Воссоздай нужный фрагмент локально на React, CSS и SVG. Для форм используй вымышленные данные и покажи, что это демо. Не отправляй запросы в рабочую систему. Поле `video` само по себе демо не выводит.
+3. Сохрани оформление портфолио вокруг сцены. Используй `case-paper`, `pencil-button`, существующую типографику и отступы. Стили исходного проекта ограничь самой сценой. На узком экране ставь связанные панели друг под другом, сохраняя читаемый текст и доступ к управлению.
+4. Для воспроизведения добавь паузу, продолжение, перемотку и повтор. Как в [DemoPlayer](src/components/setka/DemoPlayer.tsx), вычисляй состояние экранов, курсора и подписи из одной позиции на шкале времени. При перемотке назад до отправки формы запись должна исчезнуть из таблицы, а после отправки появиться ровно один раз.
+5. Для интерактивных деталей поддержи мышь, касание и клавиатуру. Используй кнопки с понятными названиями и видимым фокусом. При `prefers-reduced-motion: reduce` покажи содержательный статичный кадр без автозапуска.
 
-4. Сохрани. Твоё видео теперь играет в карточке этого проекта. 🎉
+### Где хранить код и материалы
 
-> 🎥 **Советы по видео:** широкое (горизонтальное) `.mp4`, короткое и зацикленное (5–15 секунд — идеально), звук не нужен. Держи файлы лёгкими (до ~15 МБ каждый), чтобы сайт был быстрым. Старые примеры видео из `public/` можно удалить после замены.
+| Место | Что туда положить |
+| --- | --- |
+| [src/lib/content.ts](src/lib/content.ts) | Одинаковый `slug` в `projects` и `caseDetails`. Все тексты, подписи этапов, подсказки, доступные названия и примеры данных держи в именованных экспортах по образцу `setkaRegistration`. |
+| `src/components/<slug>/` | Для нового кейса собери здесь превью, сцены, сценарии, вспомогательные функции и локальные `*.module.css`. Разделяй управление временем и отрисовку экранов. |
+| `public/<slug>/` | Только используемые файлы. Группируй по версиям или сценариям, как в [public/setka](public/setka). Оптимизируй SVG и сжимай растровые изображения под размер показа. |
+| [CaseStudy.tsx](src/components/CaseStudy.tsx) | Подключи демо по `project.slug` в нужных секциях. Синхронизируй их `id` и список `sections` для навигации. Сохрани обычную разметку остальных кейсов. |
+
+При повторном использовании плеера вынеси общую логику в `src/components/demos/`. Передавай подписи, стили и сцены через параметры. Проверь импорты, потому что текущий `setka/DemoPlayer` зависит от текстов и CSS «Сетки».
+
+### Как сохранить производительность
+
+- Объявляй `next/dynamic` с явным путём на уровне модуля, как в `CaseStudy`. Для тяжёлых сцен ниже первого экрана отложи рендер до приближения к области видимости. Сам по себе динамический импорт не ждёт прокрутки. Заранее зарезервируй место под сцену.
+- Монтируй только выбранную версию. Запускай воспроизведение по `useInView`, останавливай за пределами экрана и в скрытой вкладке. При возврате сохраняй позицию и ручную паузу. При размонтировании отменяй анимации, `requestAnimationFrame`, таймеры и подписки.
+- Для движения и появления используй `transform` и `opacity`. Обновляй только движущиеся элементы. Избегай перерисовки всей страницы на каждом кадре и новых зависимостей.
+
+### Перед сдачей
+
+- [ ] Запусти `npm run lint` и `npm run build`. Проверь сборку через `npm run start`.
+- [ ] На ширине около 390 px и на десктопе сравни сцену с оригиналом. Проверь навигацию, отсутствие скачков и горизонтальной прокрутки страницы, касания, клавиатуру и режим уменьшенного движения.
+- [ ] Пройди сценарий, перемотай через ключевое действие в обе стороны, повтори и смени версию. Убедись, что подписи и экраны совпадают, а старые анимации остановились.
+- [ ] В DevTools → Network с отключённым кешем сравни загрузку до и после на главной, в другом кейсе и в новом. Проверь, что код и медиа демо не загружаются на посторонних страницах.
+- [ ] В DevTools → Performance запиши воспроизведение, прокрутку мимо демо и возврат. Проверь плавность, долгие задачи и остановку покадровой работы вне экрана. В отчёте укажи, что измерено и что осталось проверить.
 
 ## 5. Большое фоновое видео 🌊
 
@@ -264,7 +255,7 @@ src/app/page.tsx   →   <BgVideo src="/16453162_1920_1080_60fps.mp4" />
 | Хочу поменять… | Открой это |
 | --- | --- |
 | Имя, текст, проекты, ссылки | `src/lib/content.ts` |
-| Видео проектов | `public/` + строка `video:` в `content.ts` |
+| Демо проектов | [Инструкция и примеры «Сетки»](#case-demos) |
 | Большое фоновое видео | `src/app/page.tsx` |
 | Цвета и размеры (сложно) | `src/app/globals.css` + читай `DESIGN.md` |
 | Шрифты (уже настроены) | `src/app/fonts/` + `src/app/layout.tsx` |
